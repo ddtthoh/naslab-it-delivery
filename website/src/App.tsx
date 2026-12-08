@@ -22,6 +22,7 @@ import NcoreToken from "./pages/NcoreToken";
 import Careers from "./pages/Careers";
 import Collaboration from "./pages/Collaboration";
 import Contact from "./pages/Contact";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -45,6 +46,7 @@ export default function App() {
           <Route path={ROUTES.careers} element={<Careers />} />
           <Route path={ROUTES.collaboration} element={<Collaboration />} />
           <Route path={ROUTES.contact} element={<Contact />} />
+          <Route path={ROUTES.privacyPolicy} element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

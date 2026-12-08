@@ -78,6 +78,14 @@ export default function About() {
       <section className="xsec">
         <h2 className="xsec__h">{a.leadership.heading}</h2>
         <p className="xsec__p">{a.leadership.sub}</p>
+        {/* 2026-12-08 照正式站同步（IT 新增）：交接说明小节，原样英文、不随语种翻译。 */}
+        <div id="leadership-transition">
+          <h3>Leadership transition</h3>
+          <p className="xsec__p">
+            Fabian Vossberg is NASLAB's incoming Chief Executive Officer, with the formal
+            transition planned for January 2027.
+          </p>
+        </div>
         <div className="leaders">
           {/* 2026-11-12: Peter (CEO) 在前、Fabian (CEO-Designate) 在后;数据顺序不动以免 14 语种错位 */}
           {[...a.leadership.people].reverse().map((person) => (
@@ -102,6 +110,17 @@ export default function About() {
           ))}
         </div>
       </section>
+      {/* 2026-12-08 照正式站同步（IT 新增）：Fabian 的结构化数据（给搜索引擎看，页面上不显示）。 */}
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Fabian Vossberg",
+          description:
+            "Incoming Chief Executive Officer of NASLAB; formal transition planned for January 2027.",
+          worksFor: { "@id": "https://naslabtec.com/#organization" },
+        })}
+      </script>
 
       <section className="xsec">
         <h2 className="xsec__h">{a.values.heading}</h2>

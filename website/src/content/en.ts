@@ -32,6 +32,7 @@ export const ROUTES = {
   careers: "/careers",
   collaboration: "/collaboration",
   contact: "/contact",
+  privacyPolicy: "/privacy-policy",
 } as const;
 
 /** CONTENT-FREEZE.md line 130: Login 入口 → member portal. */
@@ -632,6 +633,7 @@ export const S12_FOOTER = {
   blurb:
     "The marketing engine of Nastech Global. Empowering individuals and businesses to access next-generation digital finance solutions.",
   email: "contact@naslabtec.com",
+  corporateInformation: "Corporate Information",
   columns: [
     {
       title: "PRODUCTS",
@@ -654,8 +656,8 @@ export const S12_FOOTER = {
       links: [
         { label: "Contact Us", to: ROUTES.contact },
         { label: "Roadmap", to: ROUTES.roadmap },
-        // No route + no content in CONTENT-FREEZE.md → rendered inert.
-        { label: "Privacy Policy", to: null },
+        // 2026-12-08 照正式站：Privacy Policy 已有页面；Terms of Service 仍无内容 → 维持 inert。
+        { label: "Privacy Policy", to: ROUTES.privacyPolicy },
         { label: "Terms of Service", to: null },
       ],
     },
@@ -1122,4 +1124,485 @@ export const CONTACT_PAGE = {
     { name: "message", label: "Message", type: "textarea" },
   ],
   submit: "Send Message",
+} as const;
+
+/* ------------------------ /privacy-policy（2026-12-08 照正式站同步）------------------ */
+/* 来源：www.naslabtec.com 线上版（IT 新增），逐字搬入，一个字没改。 */
+
+export const PRIVACY_PAGE = {
+  hero: {
+    kicker: "Legal",
+    title: "NASLAB Privacy Policy",
+    subtitle: "Operated by Nastech Global Limited",
+    lastUpdated: "Last updated: 2026-07-31",
+  },
+  sections: [
+    {
+      title: "1. Parties",
+      blocks: [
+        {
+          type: "p",
+          text: "This Privacy Policy (\"Privacy Policy\") is issued by Nastech Global Limited (\"the Company\", \"NASLAB\", \"we\", \"our\", or \"us\"), a company incorporated under the laws of the Japan, which owns and operates the NASLAB platform and its official website located at https://www.naslabtec.com (the \"Website\").",
+        },
+        {
+          type: "p",
+          text: "NASLAB provides a digital asset technology platform and related services, including but not limited to blockchain-related products, community services, member services, educational resources, My KYC identity verification, staking-related services, events, promotional activities, and any other products or services made available through the Website or associated platforms (collectively, the \"Services\").",
+        },
+        {
+          type: "p",
+          text: "This Privacy Policy explains how we collect, use, disclose, store, process, and protect your personal information when you access or use our Website or Services.",
+        },
+        {
+          type: "p",
+          text: "For the purpose of this Privacy Policy:",
+        },
+        {
+          type: "ul",
+          items: [
+            "\"Personal Information\" means any information that identifies or may reasonably identify an individual.",
+            "\"Processing\" means collecting, recording, storing, using, disclosing, transferring, or otherwise handling Personal Information.",
+            "\"User\", \"you\", or \"your\" means any individual or legal entity accessing or using the Website or the Services.",
+          ],
+        },
+        {
+          type: "p",
+          text: "By accessing the Website or using any of the Services, you acknowledge that you have read, understood, and agreed to this Privacy Policy.",
+        },
+      ],
+    },
+    {
+      title: "2. Purposes of the Privacy Policy",
+      blocks: [
+        {
+          type: "p",
+          text: "NASLAB respects your privacy and is committed to protecting your Personal Information through appropriate administrative, technical, and organisational safeguards.",
+        },
+        {
+          type: "p",
+          text: "The purpose of this Privacy Policy is to explain:",
+        },
+        {
+          type: "ul",
+          items: [
+            "what information we collect;",
+            "how we collect such information;",
+            "why we collect and use such information;",
+            "how we protect your information;",
+            "when information may be disclosed;",
+            "how long information may be retained; and",
+            "the choices and rights available to you regarding your Personal Information.",
+          ],
+        },
+        {
+          type: "p",
+          text: "This Privacy Policy applies to all Personal Information collected through the Website and Services unless otherwise stated.",
+        },
+        {
+          type: "p",
+          text: "This Privacy Policy should be read together with any applicable Terms and Conditions or other policies published by NASLAB from time to time.",
+        },
+      ],
+    },
+    {
+      title: "3. Your Consent",
+      blocks: [
+        {
+          type: "p",
+          text: "By accessing the Website, registering an account, completing My KYC verification, participating in any NASLAB activities, or otherwise using our Services, you acknowledge and agree that NASLAB may collect, process, use, store, and disclose your Personal Information in accordance with this Privacy Policy and applicable laws.",
+        },
+        {
+          type: "p",
+          text: "You understand and agree that certain Services cannot be provided unless specific Personal Information is supplied.",
+        },
+        {
+          type: "p",
+          text: "Where permitted by applicable law, your continued use of the Website or Services after any amendment to this Privacy Policy constitutes your acceptance of the updated Privacy Policy.",
+        },
+        {
+          type: "p",
+          text: "If you do not agree with any part of this Privacy Policy, you should discontinue accessing the Website and using the Services.",
+        },
+        {
+          type: "p",
+          text: "Where your consent is required by applicable law, you may withdraw such consent at any time by contacting us. Withdrawal of consent will not affect the lawfulness of any processing carried out before such withdrawal and may affect our ability to continue providing certain Services.",
+        },
+        {
+          type: "p",
+          text: "NASLAB may communicate with you regarding your account, security matters, operational notices, service updates, community announcements, and other information reasonably necessary for the administration of your account or the provision of the Services.",
+        },
+        {
+          type: "p",
+          text: "Marketing communications, where applicable, may be subject to your communication preferences or applicable legal requirements.",
+        },
+      ],
+    },
+    {
+      title: "4. Information Collected",
+      blocks: [
+        {
+          type: "p",
+          text: "To provide, maintain, improve, and protect the Services, NASLAB may collect Personal Information that you voluntarily provide to us, information generated through your use of the Services, and certain information collected automatically through the Website.",
+        },
+        {
+          type: "p",
+          text: "The categories of Personal Information that we may collect include, but are not limited to:",
+        },
+        {
+          type: "h3",
+          text: "4.1 Personal Information",
+        },
+        {
+          type: "p",
+          text: "Depending on the Services you use, we may collect:",
+        },
+        {
+          type: "ul",
+          items: [
+            "Full Name;",
+            "Email Address;",
+            "Mobile Phone Number;",
+            "Residential Address;",
+            "Mailing Address;",
+            "Date of Birth;",
+            "Nationality;",
+            "Country or Region of Residence;",
+            "Profile Information voluntarily provided by you;",
+            "Communication preferences; and",
+            "Any other information you choose to provide to us.",
+          ],
+        },
+        {
+          type: "p",
+          text: "You are responsible for ensuring that all Personal Information submitted to NASLAB is accurate, complete, and kept reasonably up to date.",
+        },
+        {
+          type: "h3",
+          text: "4.2 My KYC Identity Verification",
+        },
+        {
+          type: "p",
+          text: "Where identity verification is required for certain Services, promotions, events, account security measures, or compliance purposes, NASLAB may request additional information through the My KYC process.",
+        },
+        {
+          type: "p",
+          text: "Depending on the verification requirements, information collected may include:",
+        },
+        {
+          type: "ul",
+          items: [
+            "Government-issued identification documents;",
+            "Passport;",
+            "National Identity Card;",
+            "Driver's Licence;",
+            "Selfie or photographic verification;",
+            "Date of Birth;",
+            "Nationality; and",
+            "Other information reasonably necessary to verify identity.",
+          ],
+        },
+        {
+          type: "p",
+          text: "At the effective date of this Privacy Policy, routine My KYC verification is conducted internally by NASLAB as part of its account verification process.",
+        },
+        {
+          type: "p",
+          text: "Information collected through My KYC is used solely for identity verification, fraud prevention, protection of user accounts, platform security, dispute resolution, and compliance with applicable legal obligations.",
+        },
+        {
+          type: "p",
+          text: "NASLAB reserves the right to request additional verification information where reasonably necessary to protect the integrity and security of the Services.",
+        },
+        {
+          type: "h3",
+          text: "4.3 Technical Information",
+        },
+        {
+          type: "p",
+          text: "When you access the Website or use the Services, certain information may be collected automatically, including:",
+        },
+        {
+          type: "ul",
+          items: [
+            "IP Address;",
+            "Browser Type;",
+            "Device Information;",
+            "Operating System;",
+            "Language Settings;",
+            "Login Time;",
+            "Login History;",
+            "Access Logs;",
+            "Session Information;",
+            "Website Usage Information;",
+            "Diagnostic Information; and",
+            "Other technical information reasonably necessary to operate and secure the Services.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Such information helps us maintain system security, improve functionality, detect abnormal activities, and enhance the overall user experience.",
+        },
+        {
+          type: "h3",
+          text: "4.4 Wallet and Blockchain Information",
+        },
+        {
+          type: "p",
+          text: "Where applicable to the Services, NASLAB may collect or process certain blockchain-related information, including:",
+        },
+        {
+          type: "ul",
+          items: [
+            "Wallet Address;",
+            "Blockchain Transaction Hash;",
+            "Network Information; and",
+            "Other publicly available blockchain transaction information necessary for the operation of the Services.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Because blockchain technology operates on public distributed ledgers, certain blockchain transaction information may remain publicly accessible and cannot be modified or deleted by NASLAB.",
+        },
+        {
+          type: "h3",
+          text: "4.5 Additional Information",
+        },
+        {
+          type: "p",
+          text: "We may collect additional information that you voluntarily submit when:",
+        },
+        {
+          type: "ul",
+          items: [
+            "contacting Customer Support;",
+            "participating in surveys;",
+            "attending events;",
+            "joining promotional campaigns;",
+            "submitting enquiries;",
+            "reporting technical issues;",
+            "participating in community activities; or",
+            "otherwise communicating with NASLAB.",
+          ],
+        },
+        {
+          type: "p",
+          text: "We collect Personal Information only to the extent reasonably necessary for the purposes described in this Privacy Policy.",
+        },
+      ],
+    },
+    {
+      title: "5. Cookies",
+      blocks: [
+        {
+          type: "p",
+          text: "NASLAB uses cookies and similar technologies to improve the functionality, performance, security, and usability of the Website.",
+        },
+        {
+          type: "p",
+          text: "Cookies are small text files stored on your device that enable the Website to recognise your browser during future visits.",
+        },
+        {
+          type: "p",
+          text: "Cookies may be used for purposes including:",
+        },
+        {
+          type: "ul",
+          items: [
+            "maintaining secure login sessions;",
+            "remembering user preferences;",
+            "improving website performance;",
+            "analysing website traffic;",
+            "detecting fraudulent or suspicious activities;",
+            "protecting user accounts; and",
+            "improving user experience.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Most web browsers automatically accept cookies.",
+        },
+        {
+          type: "p",
+          text: "You may choose to disable or reject cookies through your browser settings. However, disabling cookies may affect certain features or functionality of the Website.",
+        },
+        {
+          type: "p",
+          text: "In addition to cookies, NASLAB may use other technologies reasonably necessary to maintain security, improve performance, or support the operation of the Services.",
+        },
+      ],
+    },
+    {
+      title: "6. Purposes of Information",
+      blocks: [
+        {
+          type: "p",
+          text: "NASLAB processes Personal Information only where reasonably necessary for the operation of the Services and other legitimate business purposes.",
+        },
+        {
+          type: "p",
+          text: "Personal Information may be used for purposes including, but not limited to:",
+        },
+        {
+          type: "ul",
+          items: [
+            "creating and managing user accounts;",
+            "providing the Services;",
+            "verifying user identity through My KYC where applicable;",
+            "maintaining account security;",
+            "protecting users against fraud, abuse, or unauthorised activities;",
+            "responding to enquiries and customer support requests;",
+            "administering events, promotions, and community programmes;",
+            "improving the Website and the Services;",
+            "conducting internal analysis and service improvements;",
+            "monitoring platform performance and security;",
+            "communicating important service notices;",
+            "enforcing our Terms and Conditions;",
+            "resolving disputes;",
+            "protecting the rights, property, and security of NASLAB and its users; and",
+            "complying with applicable laws, regulations, court orders, or lawful requests from competent authorities.",
+          ],
+        },
+        {
+          type: "p",
+          text: "NASLAB does not sell, rent, or trade users' Personal Information to third parties for marketing purposes.",
+        },
+        {
+          type: "p",
+          text: "Personal Information may be disclosed only where reasonably necessary:",
+        },
+        {
+          type: "ul",
+          items: [
+            "to operate, maintain, or improve the Services;",
+            "to protect the lawful rights or legitimate interests of NASLAB or its users;",
+            "to investigate fraud, abuse, or security incidents;",
+            "to comply with applicable legal or regulatory obligations; or",
+            "where disclosure is otherwise authorised or required by applicable law.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Where third-party service providers are engaged to support the operation of the Services, NASLAB will take reasonable steps to ensure that such providers are subject to appropriate confidentiality and security obligations consistent with applicable legal requirements.",
+        },
+      ],
+    },
+    {
+      title: "7. Protection of Personal Data",
+      blocks: [
+        {
+          type: "p",
+          text: "NASLAB is committed to protecting the confidentiality, integrity, and security of your Personal Information.",
+        },
+        {
+          type: "p",
+          text: "We implement reasonable administrative, organisational, technical, and physical safeguards designed to protect Personal Information against unauthorised access, disclosure, alteration, misuse, loss, or destruction.",
+        },
+        {
+          type: "p",
+          text: "Such safeguards may include, where appropriate:",
+        },
+        {
+          type: "ul",
+          items: [
+            "secure network infrastructure;",
+            "Secure Socket Layer (SSL) or Transport Layer Security (TLS) encryption;",
+            "restricted access controls;",
+            "password-protected systems;",
+            "role-based access permissions;",
+            "internal confidentiality requirements for authorised personnel;",
+            "system monitoring and security reviews; and",
+            "other reasonable security measures appropriate to the nature of the information processed.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Despite these safeguards, no method of electronic transmission or storage can be guaranteed to be completely secure. Accordingly, while NASLAB takes reasonable measures to protect Personal Information, we cannot guarantee absolute security of information transmitted over the Internet or stored electronically.",
+        },
+        {
+          type: "p",
+          text: "Personal Information will be retained only for as long as reasonably necessary to:",
+        },
+        {
+          type: "ul",
+          items: [
+            "provide the Services;",
+            "verify user identity where applicable;",
+            "maintain account security;",
+            "resolve disputes;",
+            "investigate fraud or security incidents;",
+            "comply with applicable legal, regulatory, or contractual obligations; and",
+            "protect the legitimate interests of NASLAB and its users.",
+          ],
+        },
+        {
+          type: "p",
+          text: "When Personal Information is no longer reasonably required for these purposes, NASLAB will take reasonable steps to securely delete, destroy, anonymise, or otherwise de-identify such information where appropriate and permitted by applicable law.",
+        },
+        {
+          type: "p",
+          text: "As NASLAB operates internationally, Personal Information may be processed or stored in jurisdictions outside your country or region of residence where reasonably necessary for the operation of the Services. Where applicable, NASLAB will take reasonable measures to ensure that Personal Information continues to receive an appropriate level of protection.",
+        },
+        {
+          type: "p",
+          text: "If NASLAB becomes aware of a security incident involving Personal Information, we will investigate the incident, take reasonable steps to contain and mitigate its impact, and, where required by applicable law, provide appropriate notifications to affected individuals or relevant authorities.",
+        },
+      ],
+    },
+    {
+      title: "8. Modification to the Privacy Policy",
+      blocks: [
+        {
+          type: "p",
+          text: "NASLAB reserves the right to amend, modify, or update this Privacy Policy at any time to reflect changes in our Services, operational practices, legal obligations, technological developments, or other legitimate business requirements.",
+        },
+        {
+          type: "p",
+          text: "Any revised version of this Privacy Policy will be published on the Website together with the updated \"Last Updated\" date.",
+        },
+        {
+          type: "p",
+          text: "Where required by applicable law or where changes are considered material, NASLAB may provide additional notice through the Website, email, or other communication channels reasonably available to us.",
+        },
+        {
+          type: "p",
+          text: "Your continued access to or use of the Website or the Services following the publication of an updated Privacy Policy constitutes your acceptance of the revised Privacy Policy to the extent permitted by applicable law.",
+        },
+        {
+          type: "p",
+          text: "We encourage users to review this Privacy Policy periodically to remain informed about how their Personal Information is collected, used, and protected.",
+        },
+      ],
+    },
+    {
+      title: "9. Communication with Us",
+      blocks: [
+        {
+          type: "p",
+          text: "If you have any questions, requests, or concerns regarding this Privacy Policy or the processing of your Personal Information, you may contact NASLAB using the official contact details published on the Website.",
+        },
+        {
+          type: "p",
+          text: "For privacy-related enquiries, requests to access or update your Personal Information, or other data protection matters, please contact us at:",
+        },
+        {
+          type: "ul",
+          items: [
+            "Email: support@naslabtec.com",
+            "Website: https://www.naslabtec.com",
+          ],
+        },
+        {
+          type: "p",
+          text: "Subject to applicable laws and our operational requirements, users may request access to, correction of, or updates to their Personal Information held by NASLAB.",
+        },
+        {
+          type: "p",
+          text: "Where permitted by applicable law, users may also request the deletion of certain Personal Information or withdraw previously provided consent. Please note that NASLAB may be required to retain certain information where necessary to comply with legal obligations, resolve disputes, protect platform security, or enforce our legal rights.",
+        },
+        {
+          type: "p",
+          text: "NASLAB will use reasonable efforts to respond to legitimate privacy-related requests within a reasonable period of time.",
+        },
+      ],
+    },
+  ],
 } as const;

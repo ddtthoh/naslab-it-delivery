@@ -5,7 +5,38 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#070503" />
+    <!-- Embed in the HTML of the homepage; do not upload JSON-LD files alone and expect indexing. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://naslabtec.com/#organization",
+          "name": "NASLAB",
+          "url": "https://naslabtec.com/",
+          "description": "NASLAB is a digital-asset technology platform operated by Nastech Global Limited.",
+          "parentOrganization": {
+            "@type": "Organization",
+            "name": "Nastech Global Limited"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://naslabtec.com/#website",
+          "url": "https://naslabtec.com/",
+          "name": "NASLAB",
+          "publisher": {
+            "@id": "https://naslabtec.com/#organization"
+          }
+        }
+      ]
+    }
+    </script>
+
     <title>NASLAB — Crypto Trading &amp; MEV Strategies</title>
+    <link rel="icon" type="image/png" href="/img/naslab-fav.png" />
+    <link rel="apple-touch-icon" href="/img/naslab-fav.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

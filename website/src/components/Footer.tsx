@@ -54,6 +54,16 @@ export function Footer() {
               </ul>
             </nav>
           ))}
+          {/* 2026-12-08 照正式站同步：公司注册信息栏（IT 新增，原样英文、不随语种翻译）。 */}
+          <nav className="footer__col">
+            <h2 className="footer__col-title" style={{ textTransform: "uppercase" }}>
+              {S12_FOOTER.corporateInformation}
+            </h2>
+            <p className="footer__link">Nastech Global Limited</p>
+            <p className="footer__link">
+              Registered Address: 502, Chōhō Ukima Building, 1-7-23 Ukima, Kita-ku, Tokyo
+            </p>
+          </nav>
         </div>
       </div>
 

@@ -2929,3 +2929,16 @@
 .leader .xsec__p {
   max-width: none;
 }
+
+/* 2026-12-08 照正式站同步：隐私政策页正文里的网址／邮箱链接 */
+.xsec__p a,
+.bullets a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.xsec__p a:hover,
+.bullets a:hover {
+  color: var(--cream);
+}

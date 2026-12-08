@@ -82,6 +82,7 @@ export const NCT_PAGE = t("NCT_PAGE", EN.NCT_PAGE);
 export const CAREERS_PAGE = t("CAREERS_PAGE", EN.CAREERS_PAGE);
 export const COLLAB_PAGE = t("COLLAB_PAGE", EN.COLLAB_PAGE);
 export const CONTACT_PAGE = t("CONTACT_PAGE", EN.CONTACT_PAGE);
+export const PRIVACY_PAGE = t("PRIVACY_PAGE", EN.PRIVACY_PAGE);
 
 /* ---- 页面里散落的硬编码 UI 字眼 --------------------------------------
    这些原本写死在 Nav.tsx / ScrollUx.tsx / Roadmap.tsx / ui.tsx 里,
