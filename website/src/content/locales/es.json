@@ -107,7 +107,7 @@
     },
     "logicCard": {
       "title": "LÓGICA DE TRADING",
-      "meta": "En vivo · v2.0",
+      "meta": "En vivo",
       "flow": "DETECTAR → PREDECIR → EJECUTAR"
     },
     "panels": [

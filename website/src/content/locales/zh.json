@@ -107,7 +107,7 @@
     },
     "logicCard": {
       "title": "交易逻辑",
-      "meta": "实时 · v2.0",
+      "meta": "实时",
       "flow": "侦测 → 预判 → 执行"
     },
     "panels": [

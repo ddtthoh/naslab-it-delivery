@@ -160,7 +160,7 @@ export const S5_NCORE_3 = {
   /** 附属 UI 卡 B */
   logicCard: {
     title: "TRADING LOGIC",
-    meta: "Live · v2.0",
+    meta: "Live",
     flow: "DETECT → PREDICT → EXECUTE",
   },
   panels: [

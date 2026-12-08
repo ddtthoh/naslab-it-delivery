@@ -90,7 +90,7 @@
     "body": "Eine auf DEX spezialisierte MEV-Trading-Plattform, die den Mempool überwacht, große Orders antizipiert und Front-run- und Back-run-Strategien präzise ausführt.",
     "logicCard": {
       "title": "TRADING-LOGIK",
-      "meta": "Live · v2.0",
+      "meta": "Live",
       "flow": "ERKENNEN → VORHERSAGEN → AUSFÜHREN"
     },
     "panels": [

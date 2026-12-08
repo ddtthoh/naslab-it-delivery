@@ -107,7 +107,7 @@
     },
     "logicCard": {
       "title": "トレーディングロジック",
-      "meta": "Live · v2.0",
+      "meta": "Live",
       "flow": "検知 → 予測 → 実行"
     },
     "panels": [

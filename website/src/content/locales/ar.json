@@ -107,7 +107,7 @@
     },
     "logicCard": {
       "title": "منطق التداول",
-      "meta": "⁦Live · v2.0⁩",
+      "meta": "⁦Live⁩",
       "flow": "رصد ← تنبّؤ ← تنفيذ"
     },
     "panels": [
