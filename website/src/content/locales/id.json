@@ -50,6 +50,9 @@
       "label": "Kolaborasi"
     },
     {
+      "label": "Berita"
+    },
+    {
       "label": "Hubungi Kami"
     }
   ],
@@ -300,6 +303,9 @@
           },
           {
             "label": "Kolaborasi"
+          },
+          {
+            "label": "Siaran Pers"
           }
         ]
       },
@@ -1312,5 +1318,11 @@
       }
     ],
     "submit": "Kirim Pesan"
+  },
+  "PRESS_PAGE": {
+    "kicker": "RUANG BERITA",
+    "title": "Siaran Pers",
+    "subtitle": "Pengumuman resmi dan tonggak pencapaian Naslab, sebagaimana dipublikasikan oleh media di seluruh dunia.",
+    "publishedOn": "Dipublikasikan di"
   }
 }

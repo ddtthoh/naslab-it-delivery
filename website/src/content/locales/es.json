@@ -50,6 +50,9 @@
       "label": "Colaboración"
     },
     {
+      "label": "Noticias"
+    },
+    {
       "label": "Contacto"
     }
   ],
@@ -300,6 +303,9 @@
           },
           {
             "label": "Colaboración"
+          },
+          {
+            "label": "Comunicados de prensa"
           }
         ]
       },
@@ -1312,5 +1318,11 @@
       }
     ],
     "submit": "Enviar mensaje"
+  },
+  "PRESS_PAGE": {
+    "kicker": "SALA DE PRENSA",
+    "title": "Comunicados de prensa",
+    "subtitle": "Anuncios oficiales e hitos de Naslab, publicados por medios de todo el mundo.",
+    "publishedOn": "Publicado en"
   }
 }

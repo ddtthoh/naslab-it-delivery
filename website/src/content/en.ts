@@ -33,6 +33,8 @@ export const ROUTES = {
   collaboration: "/collaboration",
   contact: "/contact",
   privacyPolicy: "/privacy-policy",
+  // 2026-12-08 新增(sss 批准):新闻页。只在本机预览,未交付 IT。
+  pressReleases: "/press-releases",
 } as const;
 
 /** CONTENT-FREEZE.md line 130: Login 入口 → member portal. */
@@ -42,6 +44,7 @@ export const LOGIN_URL = "https://member.naslabtec.com/login";
 /* Nav — CONTENT-FREEZE.md · 导航 (Nav)                                 */
 /* Home · Naslab · Products · Careers · Collaboration · Contact Us      */
 /* · [语言切换 🇺🇸] · Login                                              */
+/* 2026-12-08 sss 批准加顶层「News」,放在 Contact Us 前面                */
 /* ------------------------------------------------------------------ */
 
 export type NavChild = {
@@ -63,6 +66,7 @@ export const NAV: NavItem[] = [
       // NOTE: no frozen label exists for /strategy — placeholder, pending user.
       { label: "Strategy", to: ROUTES.strategy },
       { label: "Roadmap", to: ROUTES.roadmap },
+      // 2026-12-08:「Press Releases」原本挂在这里末尾,sss 改为顶层「News」(见下),这里拿掉。
     ],
   },
   {
@@ -85,6 +89,10 @@ export const NAV: NavItem[] = [
   },
   { label: "Careers", to: ROUTES.careers },
   { label: "Collaboration", to: ROUTES.collaboration },
+  // 2026-12-08 sss:「Contact Us 前面」。新闻页(/press-releases)提到顶层。
+  // ⚠️ i18n 按数组下标合并:13 个 locales/*.json 的 NAV 都在同一位置(下标 5)插了译名,
+  // Contact Us 随之移到下标 6。以后在这里增删项,13 个语种必须同步。
+  { label: "News", to: ROUTES.pressReleases },
   { label: "Contact Us", to: ROUTES.contact },
 ];
 
@@ -649,6 +657,8 @@ export const S12_FOOTER = {
         { label: "About Us", to: ROUTES.about },
         { label: "Careers", to: ROUTES.careers },
         { label: "Collaboration", to: ROUTES.collaboration },
+        // 2026-12-08 新增(sss 批准):同样加在末尾,语种字典按下标合并不串位。
+        { label: "Press Releases", to: ROUTES.pressReleases },
       ],
     },
     {
@@ -1605,4 +1615,30 @@ export const PRIVACY_PAGE = {
       ],
     },
   ],
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* /press-releases —— 2026-12-08 新增文案(sss 批准:Press Releases /      */
+/* NEWSROOM / 副标 / Read Article ↗ / 语言标签)。新闻条目本身(媒体原标题、 */
+/* 链接、日期)不在这里,在 press-releases.ts —— 标题照媒体原文,不翻译。    */
+/* 2026-12-09 sss 批准整批 13 语种(「全部写进去」):副标不再提 newswires   */
+/* (sss:「直接写media就好了」);「Published on」从 press-releases.ts 搬进来。*/
+/* 译文审稿表:press-release-tab/research/PRESS-PAGE-I18N-REVIEW-20261209.md */
+/* ------------------------------------------------------------------ */
+
+export const PRESS_PAGE = {
+  kicker: "NEWSROOM",
+  title: "Press Releases",
+  subtitle: "Official announcements and milestones from Naslab, as published by media worldwide.",
+  /** 跑马灯前的小标。🔴 意思是「刊登于」,不用「As featured in」(这些是发稿,不是媒体主动报道)。 */
+  publishedOn: "Published on",
+  /** 目前页面没用到(整张卡就是链接),13 语种不翻 —— 2026-12-09 sss 批准维持不用。 */
+  cta: "Read Article",
+  /** 文章语言标签 —— 用各语言自己的写法 */
+  languages: {
+    en: "English",
+    zh: "中文",
+    ko: "한국어",
+    th: "ไทย",
+  },
 } as const;

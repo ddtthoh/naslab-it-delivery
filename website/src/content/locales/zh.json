@@ -50,6 +50,9 @@
       "label": "合作"
     },
     {
+      "label": "新闻"
+    },
+    {
       "label": "联系我们"
     }
   ],
@@ -565,6 +568,9 @@
           },
           {
             "label": "合作"
+          },
+          {
+            "label": "新闻稿"
           }
         ]
       },
@@ -1312,5 +1318,11 @@
     "imageSlot": "图片位",
     "backToTop": "返回顶部",
     "roadmapPhases": "路线图阶段"
+  },
+  "PRESS_PAGE": {
+    "kicker": "新闻中心",
+    "title": "新闻稿",
+    "subtitle": "Naslab 的官方公告与重要里程碑，刊登于全球各地媒体。",
+    "publishedOn": "发布于"
   }
 }

@@ -1,0 +1,418 @@
+/* ------------------------------------------------------------------ */
+/* /press-releases —— 2026-12-08 新增(只在本机预览)                    */
+/* 2026-12-08 夜改版(sss:「太大个了,一排 5-10 个,一面看到好几排」):    */
+/*   加宽区 =「Published on」跑马灯 + 小卡网格。                          */
+/* 玻璃卡配方与 .ccard 同源(--glass-*)。只用两款品牌字:                 */
+/*   媒体名 / 标题 Cormorant Garamond,小字 Plus Jakarta Sans。            */
+/* 方向一律用 logical 属性,阿拉伯文/波斯文(RTL)自动镜像。              */
+/* ------------------------------------------------------------------ */
+
+/* ---- 加宽区:比正文栏(--shell-max 1120)宽,最宽 1328px(= 1440 视窗减两侧留白)。
+   页头仍跟导航对齐;窄于 1120+ 的视窗两者一样宽。 ---- */
+.press-wide {
+  --press-wide: 1328px;
+  width: min(var(--press-wide), calc(100vw - 2 * var(--gutter)));
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.2rem, 3vw, 2rem);
+}
+
+/* ================================================================== */
+/* 「Published on」跑马灯                                               */
+/* 媒体名一律是「排出来的字」,不放任何媒体的真 logo 图档。             */
+/* ================================================================== */
+.press-ticker {
+  --tk-gap: 0.75rem;
+  --tk-fs: 1.12rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.4rem;
+  padding-block: 0.8rem;
+  border-block: 1px solid var(--line);
+}
+
+.press-ticker__label {
+  flex: none;
+  font-family: var(--font-kicker);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* 可视窗:两端柔和淡出 */
+.press-ticker__viewport {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  padding-block: 4px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+
+/* 整条 = 同一串名字 × 2k 份;往左移 50%(= k 份)正好接回起点 → 无缝 */
+.press-ticker__track {
+  display: flex;
+  width: max-content;
+  animation: press-ticker var(--ticker-dur, 45s) linear infinite;
+  will-change: transform;
+}
+
+@keyframes press-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes press-ticker-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
+[dir="rtl"] .press-ticker__track {
+  animation-name: press-ticker-rtl;
+}
+
+/* 滑鼠移上 / 键盘 Tab 进来 → 暂停,方便点 */
+.press-ticker__viewport:hover .press-ticker__track,
+.press-ticker__viewport:focus-within .press-ticker__track {
+  animation-play-state: paused;
+}
+
+.press-ticker__list {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.press-ticker__item {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+/* 每个名字前一颗小金点(份与份之间的间距因此和名字之间完全一样) */
+.press-ticker__item::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold-deep);
+  opacity: 0.6;
+  margin-inline: var(--tk-gap);
+  transform: translateY(-0.28em);
+}
+
+.press-ticker__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--tk-fs);
+  line-height: 1.3;
+  color: var(--gold);
+  text-decoration: none;
+  transition: color 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.press-ticker__name:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .press-ticker {
+    --tk-gap: 0.55rem;
+    --tk-fs: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .press-ticker__viewport {
+    flex: none;
+  }
+}
+
+/* ---- 中日韩媒体名(搜狐、한국경제…):照原文字显示 ----
+   两款品牌字都没有中日韩字形,也不另载网络字体 → 拉丁字母仍走 Cormorant,
+   汉字 / 韩文由系统衬线字(宋体 / 明朝体)补上。只有中日韩字包在 .press-ticker__cjk 里:
+   方块字天生比 Cormorant 的大写字母高,所以按比例缩小(--cjk-scale)、
+   粗细与上下位置微调(--cjk-weight / --cjk-shift),跟金色 Cormorant 名字同一视觉大小。 */
+.press-ticker__cjk {
+  /* 2026-12-08 比过 80% / 76%、粗体 / 常规:80% + 常规体最接近 Cormorant 600 的笔画浓淡。
+     宋体 / 明朝体的粗体比 Cormorant 半粗体重很多,所以这里刻意用常规体(400)。 */
+  font-size: calc(1em * var(--cjk-scale, 0.8));
+  font-weight: var(--cjk-weight, 400);
+  position: relative;
+  top: var(--cjk-shift, 0);
+  font-synthesis: none;
+}
+
+/* 宋体的字身比明朝体低一点点,往上提半个像素左右,跟拉丁字对齐 */
+.press-ticker__name:lang(zh) .press-ticker__cjk {
+  --cjk-shift: -0.04em;
+}
+
+.press-ticker__name:lang(zh) {
+  font-family: "Cormorant Garamond", "Songti SC", STSong, "Noto Serif CJK SC", "Noto Serif SC",
+    "Source Han Serif SC", SimSun, serif;
+}
+
+.press-ticker__name:lang(zh-Hant),
+.press-ticker__name:lang(zh-TW),
+.press-ticker__name:lang(zh-HK) {
+  font-family: "Cormorant Garamond", "Songti TC", "Noto Serif CJK TC", "Noto Serif TC",
+    "Source Han Serif TC", PMingLiU, serif;
+}
+
+.press-ticker__name:lang(ja) {
+  font-family: "Cormorant Garamond", "Hiragino Mincho ProN", YuMincho, "Yu Mincho", "Noto Serif CJK JP",
+    "Noto Serif JP", serif;
+}
+
+.press-ticker__name:lang(ko) {
+  font-family: "Cormorant Garamond", NanumMyeongjo, "Nanum Myeongjo", AppleMyungjo, "Noto Serif CJK KR",
+    "Noto Serif KR", "Source Han Serif K", Batang, serif;
+}
+
+/* 系统「减少动态效果」:不跑,只留一份,直接换行排好;每行开头那颗点被裁掉 */
+@media (prefers-reduced-motion: reduce) {
+  .press-ticker__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .press-ticker__track,
+  [dir="rtl"] .press-ticker__track {
+    animation: none;
+    width: auto;
+  }
+
+  .press-ticker__list.is-dup {
+    display: none;
+  }
+
+  .press-ticker__list {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+    margin-inline-start: calc(-1 * (3px + 2 * var(--tk-gap)));
+  }
+}
+
+/* ================================================================== */
+/* 小卡网格:手机 2 张 → 平板 3 张(≥640)→ 小笔电 4 张(≥980)→ 桌面 5 张(≥1200)*/
+/* 2026-12-08 sss:「电脑5个」「一排 2 张」(手机)。                              */
+/* ================================================================== */
+.press-grid {
+  --cols: 2;
+  --grid-gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+@media (min-width: 640px) {
+  .press-grid {
+    --cols: 3;
+    --grid-gap: 14px;
+  }
+}
+
+@media (min-width: 980px) {
+  .press-grid {
+    --cols: 4;
+    --grid-gap: 16px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .press-grid {
+    --cols: 5;
+  }
+}
+
+.press-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.5rem 0.5rem 0.7rem;
+  text-decoration: none;
+  color: inherit;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  border-radius: 12px;
+  box-shadow: var(--glass-shadow);
+  transition:
+    border-color 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.press-card:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.press-card__media {
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0c0906;
+}
+
+.press-card__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.press-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  flex: 1;
+  min-width: 0;
+  padding-inline: 0.2rem;
+}
+
+/* 媒体名:一行,太长就省略号(完整名字在跑马灯和原文里) */
+.press-card__outlet {
+  font-family: var(--font-kicker);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 标题:最多 3 行,不缩到看不清的字号(最小 1rem = 16px) */
+.press-card__title {
+  --title-fs: 1.04rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--title-fs);
+  line-height: 1.22;
+  color: var(--cream);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+/* 韩文按词断行(默认会在两个音节中间断开,例如「커 / 뮤니티」) */
+.press-card__title:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+  .press-card__title {
+    --title-fs: 1rem;
+  }
+}
+
+/* 宽屏(1320+)一排 5 张时卡比较宽,标题放大一点 */
+@media (min-width: 1320px) {
+  .press-card__title {
+    --title-fs: 1.12rem;
+  }
+}
+
+/* 底行:日期 ·(非英文才有的语言小标)· ↗ */
+.press-card__foot {
+  margin-block-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.press-card__date {
+  font-family: var(--font-kicker);
+  font-size: 0.54rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.press-card__lang {
+  font-family: var(--font-kicker);
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.18em 0.6em;
+  white-space: nowrap;
+}
+
+.press-card__arrow {
+  margin-inline-start: auto;
+  font-family: var(--font-kicker);
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--gold);
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[dir="rtl"] .press-card__arrow {
+  transform: scaleX(-1);
+}
+
+/* ---- hover:只在真鼠标设备上 ---- */
+@media (hover: hover) and (pointer: fine) {
+  .press-card:hover {
+    border-color: rgba(240, 201, 121, 0.42);
+  }
+
+  .press-card:hover .press-card__img {
+    transform: scale(1.04);
+  }
+
+  .press-card:hover .press-card__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  [dir="rtl"] .press-card:hover .press-card__arrow {
+    transform: scaleX(-1) translate(2px, -2px);
+  }
+
+  .press-ticker__name:hover {
+    color: #f7e2ae;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press-card,
+  .press-card__img,
+  .press-card__arrow,
+  .press-ticker__name {
+    transition: none;
+  }
+}

@@ -5,7 +5,8 @@
  *   M4 阅读进度条  —— 顶栏下沿一条金线,跟随 M1 一起收起/回来。
  *
  * 只在手机端生效:JS 全端运行,但视觉全部由 site.css 里
- * @media (max-width:900px) 把关(900 = 汉堡抽屉断点,与「手机版 chrome」一致)。
+ * @media (max-width:1009px) 把关(1009 = 汉堡抽屉断点,与「手机版 chrome」一致;
+ * 2026-12-08 从 900 提上来,因为顶栏加了 News)。回顶钮的大小仍按 901px 切换,不受影响。
  *
  * ⚠️ M1 在菜单展开(body.nav-open)时必须停用:
  *   .nav__menu 是 header 里的 fixed 子元素,.nav 一旦带 transform

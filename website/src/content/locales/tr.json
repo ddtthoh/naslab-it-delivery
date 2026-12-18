@@ -50,6 +50,9 @@
       "label": "İş Birliği"
     },
     {
+      "label": "Haberler"
+    },
+    {
       "label": "Bize Ulaşın"
     }
   ],
@@ -300,6 +303,9 @@
           },
           {
             "label": "İş Birliği"
+          },
+          {
+            "label": "Basın Bültenleri"
           }
         ]
       },
@@ -1312,5 +1318,11 @@
       }
     ],
     "submit": "Mesaj Gönder"
+  },
+  "PRESS_PAGE": {
+    "kicker": "HABER MERKEZİ",
+    "title": "Basın Bültenleri",
+    "subtitle": "Dünya genelindeki medya kuruluşlarında yayımlanan, Naslab'ın resmî duyuruları ve kilometre taşları.",
+    "publishedOn": "Yayımlandığı mecralar"
   }
 }

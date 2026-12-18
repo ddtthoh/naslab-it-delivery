@@ -29,7 +29,7 @@ export function Layout() {
     <div className="shell">
       <ScrollToTop />
       <Nav />
-      {/* 手机滚动三件套:导航隐藏 / 回顶钮 / 进度条(≤900px 生效,见 ScrollUx.tsx) */}
+      {/* 手机滚动三件套:导航隐藏 / 回顶钮 / 进度条(≤1009px 生效,见 ScrollUx.tsx) */}
       <ScrollUx />
       <main className="shell__main page-in" key={pathname}>
         <Outlet />

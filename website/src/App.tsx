@@ -23,6 +23,7 @@ import Careers from "./pages/Careers";
 import Collaboration from "./pages/Collaboration";
 import Contact from "./pages/Contact";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import PressReleases from "./pages/PressReleases";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -47,6 +48,7 @@ export default function App() {
           <Route path={ROUTES.collaboration} element={<Collaboration />} />
           <Route path={ROUTES.contact} element={<Contact />} />
           <Route path={ROUTES.privacyPolicy} element={<PrivacyPolicy />} />
+          <Route path={ROUTES.pressReleases} element={<PressReleases />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

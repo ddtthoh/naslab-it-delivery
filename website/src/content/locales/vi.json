@@ -50,6 +50,9 @@
       "label": "Hợp tác"
     },
     {
+      "label": "Tin tức"
+    },
+    {
       "label": "Liên hệ"
     }
   ],
@@ -300,6 +303,9 @@
           },
           {
             "label": "Hợp tác"
+          },
+          {
+            "label": "Thông cáo báo chí"
           }
         ]
       },
@@ -1312,5 +1318,11 @@
       }
     ],
     "submit": "Gửi tin nhắn"
+  },
+  "PRESS_PAGE": {
+    "kicker": "TRUNG TÂM TIN TỨC",
+    "title": "Thông cáo báo chí",
+    "subtitle": "Các thông báo chính thức và cột mốc của Naslab, được các phương tiện truyền thông khắp thế giới đăng tải.",
+    "publishedOn": "Đăng tải trên"
   }
 }

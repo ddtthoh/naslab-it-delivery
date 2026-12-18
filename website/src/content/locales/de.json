@@ -50,6 +50,9 @@
       "label": "Kooperation"
     },
     {
+      "label": "News"
+    },
+    {
       "label": "Kontakt"
     }
   ],
@@ -300,6 +303,9 @@
           },
           {
             "label": "Kooperation"
+          },
+          {
+            "label": "Pressemitteilungen"
           }
         ]
       },
@@ -1312,5 +1318,11 @@
       }
     ],
     "submit": "Nachricht senden"
+  },
+  "PRESS_PAGE": {
+    "kicker": "NEWSROOM",
+    "title": "Pressemitteilungen",
+    "subtitle": "Offizielle Ankündigungen und Meilensteine von Naslab — veröffentlicht in Medien weltweit.",
+    "publishedOn": "Veröffentlicht auf"
   }
 }

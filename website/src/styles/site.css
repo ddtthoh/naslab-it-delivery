@@ -516,7 +516,7 @@
 }
 
 /* 抽屉 footer(CONNECT 眉标 + 圆环社媒钮 + Member Login 行):
-   桌面隐藏,手机版在菜单底部展开(布局在下方 max-width:900 media 块)。
+   桌面隐藏,手机版在菜单底部展开(布局在下方 max-width:1009px 汉堡菜单块)。
    视觉对齐 memberportal 侧栏 footer / social-links.tsx。 */
 .nav__drawer-foot {
   display: none;
@@ -594,7 +594,11 @@
 }
 
 
-@media (max-width: 900px) {
+/* 2026-12-08 sss 选 (a):汉堡菜单断点从 900 提到 1009(1010 起才是桌面顶栏)——
+   加了顶栏「News」后,日文在 1001px 以下、西文 935、英文 915 以下会把登录钮挤出画面。
+   只有导航相关的两块(这里 + 下面「M1 导航滚动隐藏」)跟着改;
+   useDesktop(901)、.top-btn(901)和各版面块的 900/901 断点一律不动。 */
+@media (max-width: 1009px) {
   /* header 上的 backdrop-filter 会变成 fixed 子元素的 containing block,
      把全屏菜单困在 64px 的 header 里(2026-07-17 实测 bug:菜单只露出
      第一项)。手机端拿掉滤镜,header 本身 92% 实底,视觉无差。 */
@@ -2824,7 +2828,8 @@
   }
 }
 
-@media (max-width: 900px) {
+/* 跟着汉堡菜单断点(1009px,见上方顶栏块),不是 900 */
+@media (max-width: 1009px) {
   /* M1 导航滚动隐藏。⚠️ transform 会把 header 里 fixed 的全屏菜单
      困成 containing block,所以菜单展开(body.nav-open)时强制归位 ——
      ScrollUx 在 JS 侧也同时停用了 nav-hid 的切换,双保险。 */
