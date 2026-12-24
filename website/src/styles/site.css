@@ -2881,15 +2881,22 @@
   gap: 2.8rem;
 }
 
+/* 单人版(2026-12-25):桌面左人像、右文字;人像宽度与原双卡相同 */
 @media (min-width: 860px) {
-  .leaders {
+  .leaders .leader {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2.4rem;
     align-items: start;
   }
+
+  .leader .leader__body .scenario__title {
+    margin-top: 0;
+  }
 }
 
-.leader {
+.leader,
+.leader__body {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -2930,7 +2937,7 @@
   margin-top: 0.4rem;
 }
 
-/* 并排时两张卡的正文宽度跟着栏走,不要被 62ch 卡住造成左右不等宽 */
+/* 正文宽度跟着栏走,不要被 62ch 卡住 */
 .leader .xsec__p {
   max-width: none;
 }

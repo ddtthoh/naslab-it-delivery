@@ -1,9 +1,8 @@
 /**
  * /about — naslabtec.com/about 全文(2026-07-17 P1 补齐,文案 1:1)。
- * 2026-10-11 领导层改双人:Fabian Vossberg(CEO)在上、Peter Kovac(Founder & CTO)在下,
- * 两张卡严格等大、人像同规格(3:4 · 1350×1800)——顺序不代表权重,版面才代表。
- * 铁律:真人不得 AI 伪造。两张都是真实照片;Fabian 那张只做了去背 + 背景色场对齐
- * Peter 的影棚光(人物本身零改动)。母版在 website-redesign/_incoming/fabian-portrait-20261011/。
+ * 2026-12-25 领导层改回单人:只有 Fabian Vossberg(CEO)。桌面=左人像右文字,手机=上下单栏。
+ * 铁律:真人不得 AI 伪造。照片是真实照片,只做了去背 + 影棚背景(人物本身零改动)。
+ * 母版在 website-redesign/_incoming/fabian-portrait-20261011/。
  */
 
 import { ABOUT_PAGE, ROUTES, S1_HERO } from "../content/frozen";
@@ -78,17 +77,8 @@ export default function About() {
       <section className="xsec">
         <h2 className="xsec__h">{a.leadership.heading}</h2>
         <p className="xsec__p">{a.leadership.sub}</p>
-        {/* 2026-12-08 照正式站同步（IT 新增）：交接说明小节，原样英文、不随语种翻译。 */}
-        <div id="leadership-transition">
-          <h3>Leadership transition</h3>
-          <p className="xsec__p">
-            Fabian Vossberg is NASLAB's incoming Chief Executive Officer, with the formal
-            transition planned for January 2027.
-          </p>
-        </div>
         <div className="leaders">
-          {/* 2026-11-12: Peter (CEO) 在前、Fabian (CEO-Designate) 在后;数据顺序不动以免 14 语种错位 */}
-          {[...a.leadership.people].reverse().map((person) => (
+          {a.leadership.people.map((person) => (
             <article className="leader" key={person.name}>
               <ImageSlot
                 label={`${person.name} — ${person.role}`}
@@ -97,15 +87,17 @@ export default function About() {
                 video={person.video}
                 videoPoster={person.videoPoster}
               />
-              <h3 className="scenario__title">{person.name}</h3>
-              <p className="leader__role">{person.role}</p>
-              <p className="leader__scope">{person.scope}</p>
-              <p className="xsec__p leader__quote">{person.quote}</p>
-              {person.bio.map((para) => (
-                <p className="xsec__p" key={para.slice(0, 24)}>
-                  {para}
-                </p>
-              ))}
+              <div className="leader__body">
+                <h3 className="scenario__title">{person.name}</h3>
+                <p className="leader__role">{person.role}</p>
+                <p className="leader__scope">{person.scope}</p>
+                <p className="xsec__p leader__quote">{person.quote}</p>
+                {person.bio.map((para) => (
+                  <p className="xsec__p" key={para.slice(0, 24)}>
+                    {para}
+                  </p>
+                ))}
+              </div>
             </article>
           ))}
         </div>
@@ -116,8 +108,8 @@ export default function About() {
           "@context": "https://schema.org",
           "@type": "Person",
           name: "Fabian Vossberg",
-          description:
-            "Incoming Chief Executive Officer of NASLAB; formal transition planned for January 2027.",
+          jobTitle: "Chief Executive Officer",
+          description: "Chief Executive Officer of NASLAB.",
           worksFor: { "@id": "https://naslabtec.com/#organization" },
         })}
       </script>
