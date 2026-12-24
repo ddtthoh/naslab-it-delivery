@@ -641,7 +641,6 @@ export const S12_FOOTER = {
   blurb:
     "The marketing engine of Nastech Global. Empowering individuals and businesses to access next-generation digital finance solutions.",
   email: "contact@naslabtec.com",
-  corporateInformation: "Corporate Information",
   columns: [
     {
       title: "PRODUCTS",
@@ -1137,7 +1136,7 @@ export const PRIVACY_PAGE = {
       blocks: [
         {
           type: "p",
-          text: "This Privacy Policy (\"Privacy Policy\") is issued by Nastech Global Limited (\"the Company\", \"NASLAB\", \"we\", \"our\", or \"us\"), a company incorporated under the laws of the Japan, which owns and operates the NASLAB platform and its official website located at https://www.naslabtec.com (the \"Website\").",
+          text: "This Privacy Policy (\"Privacy Policy\") is issued by Nastech Global Limited (\"the Company\", \"NASLAB\", \"we\", \"our\", or \"us\"), which owns and operates the NASLAB platform and its official website located at https://www.naslabtec.com (the \"Website\").",
         },
         {
           type: "p",
